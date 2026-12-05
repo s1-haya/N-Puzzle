@@ -31,3 +31,15 @@ re: fclean all
 
 test:
 	@$(PYTHON) -m pytest -q
+
+gen:
+	python -m npuzzle-gen 3 > puzzle.txt
+
+astar:
+	python -m main -i puzzle.txt
+
+greedy:
+	python -m bonus_greedy -i puzzle.txt
+
+uniform:
+	python -m bonus_uniform -i puzzle.txt
