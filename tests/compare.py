@@ -72,6 +72,7 @@ def run_single(
     """
     astar = AStar(start=start, goal=goal, heuristic=heuristic_cls(), size=size)
     greedy = Greedy(start=start, goal=goal, heuristic=heuristic_cls(), size=size)
+    greedy._configure_weights()
 
     if hasattr(astar, "_is_solvable") and not astar._is_solvable():
         return "unsolvable", None, None, None
@@ -114,7 +115,7 @@ def compare_all_3x3(
     limit: int | None = None,
 ) -> None:
     """3x3 の順列で AStar と Greedy を比較する。"""
-    size = 4
+    size = 3
     goal = generate_snail_goal(size)
     heuristic_cls = resolve_heuristic(heuristic_name)
 
@@ -164,4 +165,4 @@ def compare_all_3x3(
 
 if __name__ == "__main__":
     # まずは limit=1000 で動作確認し、問題なければ limit=None に変更してください
-    compare_all_3x3(heuristic_name="manhattan", max_diffs_to_print=10, limit=None)
+    compare_all_3x3(heuristic_name="manhattan", max_diffs_to_print=10, limit=1000)

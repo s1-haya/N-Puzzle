@@ -13,6 +13,7 @@ def main(*args: Any, **kwargs: Any) -> None:
         size, start = parse_puzzle_file(args.input)
         goal = generate_snail_goal(size)
         greedy = Greedy(start=start, goal=goal, heuristic=HEURISTICS[args.heuristic](), size=size)
+        greedy._configure_weights()
         greedy.run()
     except Exception as e:
         print(f"{__name__}: {e}")

@@ -13,6 +13,7 @@ def main(*args: Any, **kwargs: Any) -> None:
         size, start = parse_puzzle_file(args.input)
         goal = generate_snail_goal(size)
         uniformCost = UniformCost(start=start, goal=goal, heuristic=HEURISTICS[args.heuristic](), size=size)
+        uniformCost._configure_weights()
         uniformCost.run()
     except Exception as e:
         print(f"{__name__}: {e}")
