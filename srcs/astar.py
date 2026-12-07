@@ -209,20 +209,17 @@ class SearchAlgorithm:
 
 @dataclass
 class AStar(SearchAlgorithm):
-    def _configure_weights(self) -> None:
-        self.g_weight = 1.0
-        self.h_weight = 1.0
+    g_weight = 1.0
+    h_weight = 1.0
 
 
 @dataclass
 class Greedy(SearchAlgorithm):
-    def _configure_weights(self) -> None:
-        self.g_weight = 0.0
-        self.h_weight = 1.0
+    g_weight = 0.0
+    h_weight = 1.0
 
 
 @dataclass
 class UniformCost(SearchAlgorithm):
-    def _configure_weights(self) -> None:
-        self.g_weight = 1.0
-        self.h_weight = 0.0
+    g_weight = 1.0
+    h_weight = 0.0
