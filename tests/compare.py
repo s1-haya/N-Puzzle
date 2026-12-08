@@ -11,7 +11,6 @@ from srcs.heuristics.registry import HEURISTICS
 
 
 def resolve_heuristic(heuristic_name: str) -> Any:
-    """HEURISTICS 辞書から指定名に合うヒューリスティッククラスを取得する。"""
     if heuristic_name in HEURISTICS:
         return HEURISTICS[heuristic_name]
 
@@ -30,7 +29,6 @@ def resolve_heuristic(heuristic_name: str) -> Any:
 
 
 def extract_snapshot(solver: Any, run_result: Any) -> dict[str, Any]:
-    """solver の実行結果と主な指標を取り出す。"""
     moves_count: int | None = None
     if hasattr(solver, "g_score") and hasattr(solver, "goal"):
         moves_count = solver.g_score.get(solver.goal)
@@ -63,13 +61,6 @@ def run_single(
     heuristic_cls: Any,
     size: int,
 ) -> tuple[str, dict[str, Any] | None, dict[str, Any] | None, str | None]:
-    """1盤面で AStar と Greedy を実行する。
-
-    status:
-      - "ok"         : 両方正常完了
-      - "unsolvable" : 解けない盤面と判定された
-      - "error"      : 例外が発生した
-    """
     astar = AStar(start=start, goal=goal, heuristic=heuristic_cls(), size=size)
     greedy = Greedy(start=start, goal=goal, heuristic=heuristic_cls(), size=size)
     greedy._configure_weights()
@@ -97,7 +88,6 @@ def run_single(
 
 
 def format_compact_snapshot(snap: dict[str, Any]) -> str:
-    """差分表示用に主要指標をまとめる。"""
     path = snap.get("path")
     path_len = len(path) if path is not None else None
     return (
@@ -114,7 +104,6 @@ def compare_all_3x3(
     max_diffs_to_print: int = 10,
     limit: int | None = None,
 ) -> None:
-    """3x3 の順列で AStar と Greedy を比較する。"""
     size = 3
     goal = generate_snail_goal(size)
     heuristic_cls = resolve_heuristic(heuristic_name)
@@ -131,7 +120,7 @@ def compare_all_3x3(
 
     for state in permutations:
         if total % 1000 == 0:
-            print("total = ",total)
+            print("total = ", total)
         total += 1
         status, astar_snap, greedy_snap, err = run_single(state, goal, heuristic_cls, size)
 
@@ -156,13 +145,13 @@ def compare_all_3x3(
                 print(f"Greedy: {format_compact_snapshot(greedy_snap)}")
 
     print("-" * 50)
-    print(f"チェック数          : {total}")
-    print(f"両方とも完走した数  : {solved_both}")
-    print(f"解けない盤面数      : {unsolvable_count}")
-    print(f"例外発生数          : {error_count}")
-    print(f"差が出たパターン数  : {diff_count}")
+    print(f"Checked states       : {total}")
+    print(f"Solved by both       : {solved_both}")
+    print(f"Unsolvable states    : {unsolvable_count}")
+    print(f"Errors encountered   : {error_count}")
+    print(f"States with diffs    : {diff_count}")
 
 
 if __name__ == "__main__":
-    # まずは limit=1000 で動作確認し、問題なければ limit=None に変更してください
+    # Start with limit=1000 for a quick smoke test, then set limit=None for a full run.
     compare_all_3x3(heuristic_name="manhattan", max_diffs_to_print=10, limit=1000)

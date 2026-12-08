@@ -13,12 +13,12 @@ while true; do
   greedy_out=$(python -m bonus_greedy -i "$PUZZLE_FILE" 2>&1) || continue
 
   if [ "$astar_out" = "$greedy_out" ]; then
-    echo "試行 $attempt 回目: 同じ出力"
+    echo "Attempt $attempt: identical output"
   else
-    echo "試行 $attempt 回目: 異なる出力を発見 ($PUZZLE_FILE)"
-    echo "=== 盤面 ==="
+    echo "Attempt $attempt: found different output ($PUZZLE_FILE)"
+    echo "=== Board ==="
     cat "$PUZZLE_FILE"
-    echo "=== 差分 (astar vs greedy) ==="
+    echo "=== Diff (astar vs greedy) ==="
     diff -u <(printf '%s\n' "$astar_out") <(printf '%s\n' "$greedy_out") || true
     break
   fi

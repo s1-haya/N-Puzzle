@@ -31,7 +31,6 @@ int main(int argc, char* argv[]) {
 
 // namespace {
 
-// // protected メンバ（_reconstruct_solvable_path, _is_solvable）を参照するためのラッパ
 // template <typename BaseSolver>
 // class InspectableSolver : public BaseSolver {
 // public:
@@ -195,7 +194,6 @@ int main(int argc, char* argv[]) {
 //                     continue;
 //                 }
 
-//                 // run() 内の標準出力を抑制したい場合は streambuf を差し替え可能
 //                 std::ostringstream discarded_out;
 //                 auto* old_buf = std::cout.rdbuf(discarded_out.rdbuf());
 //                 astar.run();
