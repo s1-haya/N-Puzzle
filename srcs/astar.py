@@ -5,7 +5,7 @@ from srcs.heuristics.basic_heuristic import HeuristicFunction
 
 
 @dataclass
-class AStar:
+class SearchAlgorithm:
     start: tuple[int]
     goal: tuple[int]
     heuristic: HeuristicFunction
@@ -17,6 +17,9 @@ class AStar:
     g_score: dict[tuple[int], int] = field(init=False)
     h_score: dict[tuple[int], int] = field(init=False)
     came_from: dict[tuple[int], tuple[int]] = field(init=False)
+
+    g_weight: float = field(init=False, default=1.0)
+    h_weight: float = field(init=False, default=1.0)
 
     def __post_init__(self) -> None:
         self.open_set = OpenSet()
@@ -168,15 +171,20 @@ class AStar:
                     continue
                 self.came_from[neighbor] = current_state
                 self.g_score[neighbor] = neighbor_g_score
-                self.h_score[neighbor] = self.heuristic.calculate(
-                    neighbor,
-                    self.goal,
-                    self.size
-                )
+                if self.h_weight == 0:
+                    self.h_score[neighbor] = 0
+                else:
+                    self.h_score[neighbor] = self.heuristic.calculate(
+                        neighbor,
+                        self.goal,
+                        self.size,
+                    )
+
+                f_score = self.g_weight * self.g_score[neighbor] + self.h_weight * self.h_score[neighbor]
                 self.open_set.push(
-                    self.g_score[neighbor] + self.h_score[neighbor],
+                    f_score,
                     self.h_score[neighbor],
-                    neighbor
+                    neighbor,
                 )
             self.maximum_states = max(self.maximum_states, len(self.open_set) + len(self.closed_set))
 
@@ -198,3 +206,20 @@ class AStar:
             end = start + self.size
             if state is not None:
                 print(*state[start:end])
+
+@dataclass
+class AStar(SearchAlgorithm):
+    g_weight = 1.0
+    h_weight = 1.0
+
+
+@dataclass
+class Greedy(SearchAlgorithm):
+    g_weight = 0.0
+    h_weight = 1.0
+
+
+@dataclass
+class UniformCost(SearchAlgorithm):
+    g_weight = 1.0
+    h_weight = 0.0
